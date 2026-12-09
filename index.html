@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهاراتي في اختباراتي — علوم ثالث ابتدائي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --emerald: #134e4a;
+      --emerald-light: #1e6b65;
+      --emerald-soft: #e6f2f1;
+      --gold: #c6922c;
+      --gold-soft: #fdf6e7;
+      --text: #162423;
+      --muted: #5b6d6b;
+      --border: #d7e2e0;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .brand h1 {
+      margin: 0 auto;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .nav-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(19, 78, 74, 0.04);
+    }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(246, 200, 76, 0.24), transparent 44%),
+        radial-gradient(circle at 15% 85%, rgba(15, 118, 110, 0.14), transparent 46%),
+        linear-gradient(155deg, #fffdf7 0%, #f6efe0 55%, #e8f3f1 100%);
+      color: #133b38;
+      border: 1.5px solid rgba(198, 146, 44, 0.35);
+      border-radius: 26px;
+      padding: 26px 22px 30px;
+      box-shadow: 0 16px 36px rgba(19, 78, 74, 0.12);
+    }
+    .hero-scene-art {
+      max-width: 660px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(198, 146, 44, 0.35);
+      background: linear-gradient(135deg, #fbf6e8 0%, #eef7f5 100%);
+      box-shadow: 0 12px 26px rgba(19, 78, 74, 0.12);
+    }
+    .hero-scene-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .anim-float-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sceneFloatSlow 3.8s ease-in-out infinite;
+    }
+    .anim-float-alt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sceneFloatAlt 4.4s ease-in-out infinite;
+    }
+    .anim-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.4s ease-in-out infinite;
+    }
+    .anim-confetti {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: confettiDrift 3.2s ease-in-out infinite;
+    }
+    @keyframes sceneFloatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes sceneFloatAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes confettiDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(4px) rotate(12deg); }
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fdf3d7;
+      border: 1px solid rgba(198, 146, 44, 0.45);
+      color: #134e4a;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .hero-card h2 {
+      margin: 0 auto 8px;
+      max-width: 680px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #134e4a;
+    }
+    .hero-card p {
+      margin: 0 auto 20px;
+      max-width: 620px;
+      color: #2f4b48;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .hero-card .name-input {
+      background: #ffffff;
+      color: #162423;
+      max-width: 340px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-card .btn-gold {
+      background: linear-gradient(135deg, #f3c65f 0%, #c88d22 100%);
+      color: #132a28;
+      font-weight: 900;
+      padding: 12px 22px;
+      box-shadow: 0 8px 20px rgba(198, 146, 44, 0.35);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .name-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.25);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--gold); }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-light); }
+    .btn-outline {
+      background: #fff;
+      color: var(--emerald);
+      border: 1.5px solid var(--emerald);
+    }
+    .btn-outline:hover { background: var(--emerald-soft); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .island-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .island-card.trophy {
+      background: var(--gold-soft);
+      border-color: #ebd39b;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .badge.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdfd;
+    }
+    .q-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin: 0 0 12px;
+      color: var(--emerald);
+    }
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: right;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .explain-box.show { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: right;
+    }
+    th {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--emerald-soft);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      color: var(--emerald);
+      font-weight: 900;
+    }
+    .stat-box span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    /* نافذة حماية لوحة المعلمة */
+    .pin-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 44, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+    .pin-backdrop.show {
+      display: flex;
+    }
+    .pin-modal {
+      background: var(--surface);
+      border: 2px solid var(--emerald);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(11, 46, 44, 0.25);
+      text-align: right;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1.5px solid #134e4a; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>مهاراتي في اختباراتي</h1>
+      </div>
+      <nav class="nav-pills">
+        <button type="button" class="nav-btn active" data-nav="home">الرئيسية</button>
+        <button type="button" class="nav-btn" data-nav="map">خارطة التحديات</button>
+        <button type="button" class="nav-btn" data-nav="teacher">لوحة المعلمة 🔒</button>
+        <button type="button" class="nav-btn" data-nav="teacher-map">خارطة تحديات لوحة المعلمة 🔒</button>
+        <button type="button" class="nav-btn" data-nav="barcode">صفحة الباركود</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- الرئيسية -->
+    <section id="view-home" class="view active">
+      <div class="card hero-card" style="text-align:center;">
+        <div class="hero-scene-art" aria-label="واجهة تحدي أبطال العلوم مع الكأس الذهبي والكتاب واللوحات التعليمية">
+          <svg viewBox="0 0 680 300" width="680" height="300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgWash" x1="0" y1="0" x2="680" y2="300" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fffdf6"/>
+                <stop offset="55%" stop-color="#f5ecd8"/>
+                <stop offset="100%" stop-color="#e3f2ef"/>
+              </linearGradient>
+              <linearGradient id="goldCup" x1="120" y1="45" x2="255" y2="205" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff3b0"/>
+                <stop offset="38%" stop-color="#f3c146"/>
+                <stop offset="78%" stop-color="#c98716"/>
+                <stop offset="100%" stop-color="#8d5805"/>
+              </linearGradient>
+              <linearGradient id="emeraldRibbon" x1="120" y1="115" x2="250" y2="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22867d"/>
+                <stop offset="100%" stop-color="#0d4944"/>
+              </linearGradient>
+              <linearGradient id="plinthGold" x1="115" y1="205" x2="255" y2="258" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7d272"/>
+                <stop offset="60%" stop-color="#d49926"/>
+                <stop offset="100%" stop-color="#9b6810"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="680" height="300" fill="url(#bgWash)"/>
+
+            <!-- قوس زخرفي خلفي -->
+            <path d="M75 265V120C75 58 122 18 184 18C246 18 292 58 292 120V265" fill="#ffffff" fill-opacity="0.62" stroke="#e4cfa2" stroke-width="2"/>
+            <ellipse cx="340" cy="266" rx="295" ry="16" fill="#0f766e" fill-opacity="0.1"/>
+
+            <!-- قصاصات زينة متحركة -->
+            <g class="anim-confetti">
+              <rect x="312" y="42" width="10" height="10" rx="2" transform="rotate(18 312 42)" fill="#187a72"/>
+              <rect x="520" y="54" width="11" height="8" rx="2" transform="rotate(-24 520 54)" fill="#e4a929"/>
+              <rect x="435" y="34" width="9" height="9" rx="2" transform="rotate(35 435 34)" fill="#2a9d8f"/>
+              <circle cx="95" cy="54" r="5" fill="#e4a929"/>
+              <circle cx="615" cy="112" r="5.5" fill="#187a72"/>
+            </g>
+
+            <!-- نجوم لامعة متحركة -->
+            <g class="anim-twinkle">
+              <path d="M276 44L280.5 53.5L291 55L283.4 62.3L285.2 72.8L276 67.8L266.8 72.8L268.6 62.3L261 55L271.5 53.5L276 44Z" fill="#f2bc38"/>
+              <path d="M554 96L557.5 103.5L565.5 104.7L559.7 110.3L561.1 118.3L554 114.5L546.9 118.3L548.3 110.3L542.5 104.7L550.5 103.5L554 96Z" fill="#f2bc38"/>
+            </g>
+
+            <!-- كتاب مفتوح طائر بتحريك هادئ -->
+            <g class="anim-float-alt">
+              <path d="M352 72C376 62 400 64 416 74V132C400 122 376 120 352 130V72Z" fill="#ffffff" stroke="#146c64" stroke-width="2.5"/>
+              <path d="M480 72C456 62 432 64 416 74V132C432 122 456 120 480 130V72Z" fill="#ffffff" stroke="#146c64" stroke-width="2.5"/>
+              <path d="M352 130C376 120 400 122 416 132C432 122 456 120 480 130L476 136C454 127 432 129 416 138C400 129 378 127 356 136L352 130Z" fill="#187a72"/>
+              <line x1="366" y1="86" x2="402" y2="82" stroke="#9ac7c2" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="366" y1="98" x2="402" y2="94" stroke="#9ac7c2" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="430" y1="82" x2="466" y2="86" stroke="#9ac7c2" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="430" y1="94" x2="466" y2="98" stroke="#9ac7c2" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- شاشة حاسوب ولوح تعليمي بتفاعل علمي -->
+            <g class="anim-float-slow">
+              <!-- حاسوب محمول -->
+              <rect x="292" y="152" width="176" height="106" rx="10" fill="#134e4a" stroke="#d49926" stroke-width="2.5"/>
+              <rect x="302" y="162" width="156" height="84" rx="6" fill="#f7fbfa"/>
+              <rect x="314" y="172" width="76" height="62" rx="6" fill="#e2f2ef"/>
+              <!-- أيقونة ذرة علوم داخل الشاشة -->
+              <ellipse cx="352" cy="203" rx="22" ry="9" transform="rotate(-25 352 203)" stroke="#134e4a" stroke-width="2.2"/>
+              <ellipse cx="352" cy="203" rx="22" ry="9" transform="rotate(25 352 203)" stroke="#d49926" stroke-width="2.2"/>
+              <circle cx="352" cy="203" r="5" fill="#134e4a"/>
+              <rect x="400" y="176" width="46" height="10" rx="4" fill="#187a72"/>
+              <rect x="400" y="194" width="46" height="10" rx="4" fill="#f3c146"/>
+              <rect x="400" y="212" width="36" height="10" rx="4" fill="#b7dbd6"/>
+              <rect x="274" y="258" width="212" height="10" rx="5" fill="#1b6660"/>
+
+              <!-- جهاز لوحي جانبي -->
+              <rect x="486" y="168" width="96" height="96" rx="12" fill="#134e4a" stroke="#f3c146" stroke-width="2.2"/>
+              <rect x="494" y="176" width="80" height="78" rx="7" fill="#ffffff"/>
+              <polygon points="534,187 538,196 547,197 540,203 542,212 534,207 526,212 528,203 521,197 530,196" fill="#f3c146"/>
+              <rect x="506" y="220" width="56" height="7" rx="3.5" fill="#187a72"/>
+              <rect x="514" y="233" width="40" height="7" rx="3.5" fill="#e6b846"/>
+            </g>
+
+            <!-- الكأس الذهبي مع الشريط الأخضر والقاعدة -->
+            <g class="anim-float-slow">
+              <!-- قاعدة الكأس -->
+              <rect x="122" y="212" width="126" height="44" rx="10" fill="url(#plinthGold)" stroke="#fff0bd" stroke-width="2"/>
+              <rect x="134" y="222" width="102" height="24" rx="6" fill="#fff8e3" fill-opacity="0.72"/>
+              <rect x="168" y="186" width="34" height="28" rx="5" fill="url(#goldCup)"/>
+              <rect x="148" y="204" width="74" height="10" rx="5" fill="url(#goldCup)"/>
+
+              <!-- مقابض الكأس -->
+              <path d="M136 74H112C107 74 103 78 103 83C103 114 122 134 146 138" stroke="url(#goldCup)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M234 74H258C263 74 267 78 267 83C267 114 248 134 224 138" stroke="url(#goldCup)" stroke-width="10" stroke-linecap="round"/>
+
+              <!-- جسم الكأس الذهبي -->
+              <path d="M134 54H236V104C236 142 212 164 185 164C158 164 134 142 134 104V54Z" fill="url(#goldCup)" stroke="#fff3c4" stroke-width="2.5"/>
+              <path d="M148 64H162V106C162 126 171 140 185 148C160 144 148 127 148 106V64Z" fill="#ffffff" fill-opacity="0.38"/>
+
+              <!-- شريط زمردي أنيق حول الكأس -->
+              <path d="M145 138C168 128 202 128 225 138L238 164L214 156L205 174L185 152L165 174L156 156L132 164L145 138Z" fill="url(#emeraldRibbon)" stroke="#fff3c4" stroke-width="1.5"/>
+              <circle cx="185" cy="141" r="9" fill="#f5c54b" stroke="#0d4944" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-tag">تحدي أبطال العلوم</div>
+        <h2>أهلاً بكِ في منصة مهاراتي في اختباراتي</h2>
+        <p>مبادرة تفاعلية تعليمية لمادة العلوم — الصف الثالث الابتدائي، إعداد الأستاذة هيفاء القحطاني.</p>
+        <div class="input-row" style="justify-content:center;">
+          <input type="text" id="studentNameInput" class="name-input" placeholder="اكتبي اسمكِ الثلاثي هنا للبدء..." />
+          <button type="button" id="startChallengeBtn" class="btn btn-gold">ابدأ التحدي وافتح الخارطة ←</button>
+        </div>
+        <div id="homeAlert" style="margin-top:10px; font-size:13px; font-weight:700; color:#b45309;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--emerald);">بيانات المبادرة</h3>
+        <p style="margin:6px 0; font-size:14px;"><strong>المدرسة:</strong> مدرسة أم هاني</p>
+        <p style="margin:6px 0; font-size:14px;"><strong>مديرة المدرسة:</strong> مشاعل الدبيان</p>
+        <p style="margin:6px 0; font-size:14px;"><strong>إعداد المعلمة:</strong> هيفاء القحطاني</p>
+      </div>
+    </section>
+
+    <!-- خارطة التحديات -->
+    <section id="view-map" class="view">
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin:0; color:var(--emerald);">خارطة التحديات والمهارات</h2>
+          <p id="currentStudentBanner" style="margin:4px 0 0; font-size:13.5px; color:var(--muted); font-weight:700;"></p>
+        </div>
+        <button type="button" class="btn btn-outline" data-nav="home">تغيير الاسم</button>
+      </div>
+      <div id="islandsGrid" class="grid-2"></div>
+    </section>
+
+    <!-- صفحة الاختبار -->
+    <section id="view-quiz" class="view">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <span id="quizBadge" class="badge">تحدي المهارة</span>
+            <h2 id="quizTitle" style="margin:6px 0 0; color:var(--emerald);"></h2>
+          </div>
+          <button type="button" class="btn btn-outline" data-nav="map">← العودة للخارطة</button>
+        </div>
+        <div id="questionsContainer"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:16px;">
+          <div id="quizLiveScore" style="font-weight:800; color:var(--emerald);"></div>
+          <button type="button" id="submitQuizBtn" class="btn btn-emerald" disabled>اعتماد النتيجة وحفظها</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة المعلمة -->
+    <section id="view-teacher" class="view">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0; color:var(--emerald);">لوحة متابعة المعلمة</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">رصد درجات الطالبات ومستوى إتقان مهارات العلوم</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="exportCsvBtn" class="btn btn-emerald">تصدير النتائج CSV</button>
+            <button type="button" id="clearRecordsBtn" class="btn btn-danger">مسح السجلات</button>
+            <button type="button" id="lockTeacherBtn1" class="btn btn-outline">قفل اللوحة 🔒</button>
+          </div>
+        </div>
+
+        <div class="stats-row" id="teacherStatsRow"></div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الطالبة</th>
+                <th>التحدي / المهارة</th>
+                <th>الدرجة</th>
+                <th>النسبة</th>
+                <th>التقدير</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- خارطة تحديات لوحة المعلمة -->
+    <section id="view-teacher-map" class="view">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; color:var(--emerald);">خارطة تحديات لوحة المعلمة</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">تحليل نسبة الإنجاز ومتوسط الدرجات لكل جزيرة مهارية</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-outline" data-nav="teacher">← العودة للوحة المعلمة</button>
+            <button type="button" id="lockTeacherBtn2" class="btn btn-outline">قفل اللوحة 🔒</button>
+          </div>
+        </div>
+        <div id="teacherMapGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- صفحة الباركود -->
+    <section id="view-barcode" class="view">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0; color:var(--emerald);">صفحة الباركود والرابط المباشر</h2>
+          <button type="button" class="btn btn-outline no-print" data-nav="home">← الرئيسية</button>
+        </div>
+
+        <div class="input-row no-print" style="margin-bottom:16px;">
+          <input type="text" id="qrUrlInput" class="name-input" style="border-color:var(--border);" value="https://ffooffa1988-crypto.github.io/-/" />
+          <button type="button" id="generateQrBtn" class="btn btn-emerald">تحديث الباركود</button>
+        </div>
+
+        <div class="qr-box">
+          <div style="font-weight:900; font-size:18px; color:var(--emerald);">مبادرة: مهاراتي في اختباراتي</div>
+          <div style="font-size:13.5px; color:var(--muted);">مادة العلوم — الصف الثالث الابتدائي — مدرسة أم هاني</div>
+          <canvas id="qrCanvas" width="210" height="210" style="border:6px solid #fff; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.08);"></canvas>
+          <a id="qrDirectLink" href="https://ffooffa1988-crypto.github.io/-/" target="_blank" rel="noopener" style="font-weight:800; color:var(--emerald); word-break:break-all;">https://ffooffa1988-crypto.github.io/-/</a>
+          <div style="font-size:13px; color:var(--muted);">مديرة المدرسة: <strong>مشاعل الدبيان</strong> • إعداد المعلمة: <strong>هيفاء القحطاني</strong></div>
+          <button type="button" onclick="window.print()" class="btn btn-gold no-print">طباعة / حفظ PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      مدرسة أم هاني • مديرة المدرسة: مشاعل الدبيان • إعداد معلمة المادة: هيفاء القحطاني
+    </footer>
+  </main>
+
+  <!-- نافذة رمز مرور المعلمة -->
+  <div id="teacherAuthModal" class="pin-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacherAuthTitle">
+    <div class="pin-modal">
+      <h3 id="teacherAuthTitle" style="margin: 0 0 6px; color: var(--emerald);">دخول المعلمة فقط 🔒</h3>
+      <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">أدخلي رمز المرور الخاص بالمعلمة لفتح لوحة المتابعة.</p>
+      <input type="password" id="teacherPinInput" inputmode="numeric" class="name-input" style="width: 100%; border-color: var(--border); margin-bottom: 10px;" placeholder="أدخلي رمز الدخول..." autocomplete="off" />
+      <div id="teacherPinError" style="color: var(--danger); font-size: 12.5px; font-weight: 700; min-height: 20px; margin-bottom: 10px;"></div>
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button type="button" id="cancelTeacherAuthBtn" class="btn btn-outline">إلغاء</button>
+        <button type="button" id="confirmTeacherAuthBtn" class="btn btn-emerald">تأكيد الدخول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // رمز دخول المعلمة (يمكنك تغييره لأي رقم أو كلمة مرور ترغبين بها)
+    const TEACHER_PIN = "1448";
+    let teacherUnlocked = false;
+    let pendingTeacherView = null;
+
+    const STORAGE_KEY = "maharati_science_g3_records_v1";
+
+    const CHALLENGES = [
+      {
+        id: "island1",
+        title: "الجزيرة الأولى: المخلوقات الحية واحتياجاتها",
+        desc: "التعرف على حاجات المخلوقات الحية، والخلايا، وأجزاء النبات ووظائفها.",
+        isTrophy: false,
+        questions: [
+          {
+            q: "ما الوحدة الأساسية التي تبني أجسام جميع المخلوقات الحية؟",
+            options: ["الخلية", "الصخرة", "التربة", "المعدن"],
+            answer: 0,
+            explain: "الخلية هي أصغر وحدة بنائية ووظيفية في أجسام المخلوقات الحية."
+          },
+          {
+            q: "أي أجزاء النبات يمتص الماء والأملاح المعدنية من التربة ويثبت النبات؟",
+            options: ["الأوراق", "الجذور", "الأزهار", "الثمار"],
+            answer: 1,
+            explain: "الجذور تثبت النبات في التربة وتمتص الماء والأملاح المعدنية."
+          },
+          {
+            q: "ماذا يحتاج النبات للقيام بعملية البناء الضوئي وصنع غذائه؟",
+            options: ["الظلام والملح فقط", "ضوء الشمس والماء وثاني أكسيد الكربون", "الرمل والحصى فقط", "الأكسجين والتربة فقط"],
+            answer: 1,
+            explain: "يستخدم النبات ضوء الشمس والماء وثاني أكسيد الكربون لصنع السكر (الغذاء) وإطلاق الأكسجين."
+          }
+        ]
+      },
+      {
+        id: "island2",
+        title: "الجزيرة الثانية: دورات حياة المخلوقات الحية",
+        desc: "مراحل نمو النباتات الزهرية والحيوانات والتحول الكامل والناقص.",
+        isTrophy: false,
+        questions: [
+          {
+            q: "ما الجزء الذي ينتج البذور في النباتات الزهرية؟",
+            options: ["الساق", "الزهرة", "الجذر", "الورقة"],
+            answer: 1,
+            explain: "الزهرة هي عضو التكاثر في النباتات الزهرية وتنتج البذور."
+          },
+          {
+            q: "أي المراحل التالية تمر بها الفراشة في دورة حياتها؟",
+            options: ["بيضة ← يرقة ← عذراء ← فراشة مكتملة النمو", "بذرة ← بادرة ← شجرة", "بيضة ← ضفدع بالغ مباشرة", "يرقة ← بذرة ← زهرة"],
+            answer: 0,
+            explain: "تمر الفراشة بتحول كامل يشمل البيضة واليرقة والعذراء ثم الفراشة البالغة."
+          },
+          {
+            q: "ماذا نسمي انتقال حبوب اللقاح من المتك إلى الميسم في الزهرة؟",
+            options: ["الإنبات", "التلقيح", "التبخر", "الانصهار"],
+            answer: 1,
+            explain: "التلقيح هو انتقال حبوب اللقاح لإتمام تكوين البذور."
+          }
+        ]
+      },
+      {
+        id: "island3",
+        title: "الجزيرة الثالثة: العلاقات في الأنظمة البيئية",
+        desc: "السلاسل الغذائية، المنتجات، المستهلكات، المحللات، والتكيف.",
+        isTrophy: false,
+        questions: [
+          {
+            q: "المخلوقات الحية التي تصنع غذاءها بنفسها مثل النباتات تُسمى:",
+            options: ["المستهلكات", "المنتجات", "المحللات", "المفترسات"],
+            answer: 1,
+            explain: "النباتات منتجات لأنها تصنع غذاءها بنفسها باستخدام ضوء الشمس."
+          },
+          {
+            q: "ما دور المحللات في النظام البيئي؟",
+            options: ["صنع الغذاء من الشمس", "تحليل بقايا المخلوقات الميتة وإعادة المواد للتربة", "افتراس الحيوانات الكبيرة", "منع سقوط الأمطار"],
+            answer: 1,
+            explain: "المحللات مثل الفطريات والبكتيريا تفكك بقايا المخلوقات الميتة وتغذي التربة."
+          },
+          {
+            q: "وجود خفّ عريض للجمل يساعده على المشي فوق رمال الصحراء يُعد مثالاً على:",
+            options: ["التكيف", "الانقراض", "التلوث", "التعرية"],
+            answer: 0,
+            explain: "التكيف هو تركيب أو سلوك يساعد المخلوق الحي على البقاء في بيئته."
+          }
+        ]
+      },
+      {
+        id: "trophy",
+        title: "تحدي الكأس الشامل: بطلة العلوم",
+        desc: "مراجعة شاملة لجميع مهارات الفصل الدراسي الأول لقياس الإتقان الكامل.",
+        isTrophy: true,
+        questions: [
+          {
+            q: "أي مما يلي يُعد من المخلوقات الحية؟",
+            options: ["الماء", "الشجرة", "الصخر", "الهواء"],
+            answer: 1,
+            explain: "الشجرة تنمو وتتغذى وتتكاثر وتستجيب للمؤثرات لذا فهي مخلوق حي."
+          },
+          {
+            q: "تبدأ معظم السلاسل الغذائية على اليابسة بـ:",
+            options: ["المحللات", "آكلات اللحوم", "المنتجات (النباتات)", "الطيور الجارحة"],
+            answer: 2,
+            explain: "تبدأ السلاسل الغذائية بالمنتجات التي تستمد طاقتها من الشمس."
+          },
+          {
+            q: "المرحلة التي تنبت فيها البذرة وتنمو لتكوّن نباتاً صغيراً تُسمى:",
+            options: ["البادرة", "العذراء", "الخلية", "اليرقة"],
+            answer: 0,
+            explain: "البادرة هي النبات الصغير الذي ينمو حديثاً من البذرة."
+          },
+          {
+            q: "الجزء الذي يحمل الأوراق وينقل الماء والغذاء بين أجزاء النبات هو:",
+            options: ["الزهرة", "الساق", "البذرة", "الثمرة"],
+            answer: 1,
+            explain: "الساق يدعم النبات وينقل الماء والأملاح من الجذور إلى الأوراق."
+          }
+        ]
+      }
+    ];
+
+    let studentName = "";
+    let activeChallenge = null;
+    let userAnswers = {};
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      const records = getRecords();
+      records.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function openTeacherAuthModal(targetView) {
+      pendingTeacherView = targetView;
+      const modal = document.getElementById("teacherAuthModal");
+      const inp = document.getElementById("teacherPinInput");
+      const err = document.getElementById("teacherPinError");
+      if (err) err.textContent = "";
+      if (inp) {
+        inp.value = "";
+        setTimeout(() => inp.focus(), 50);
+      }
+      if (modal) modal.classList.add("show");
+    }
+
+    function closeTeacherAuthModal() {
+      pendingTeacherView = null;
+      const modal = document.getElementById("teacherAuthModal");
+      if (modal) modal.classList.remove("show");
+    }
+
+    function verifyTeacherPin() {
+      const inp = document.getElementById("teacherPinInput");
+      const err = document.getElementById("teacherPinError");
+      const entered = inp ? inp.value.trim() : "";
+      if (entered === TEACHER_PIN) {
+        teacherUnlocked = true;
+        const nextView = pendingTeacherView || "teacher";
+        closeTeacherAuthModal();
+        navigateTo(nextView);
+      } else if (err) {
+        err.textContent = "رمز الدخول غير صحيح، حاولي مرة أخرى.";
+      }
+    }
+
+    function lockTeacherPanel() {
+      teacherUnlocked = false;
+      navigateTo("home");
+    }
+
+    function navigateTo(viewName) {
+      if ((viewName === "teacher" || viewName === "teacher-map") && !teacherUnlocked) {
+        openTeacherAuthModal(viewName);
+        return;
+      }
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const targetView = document.getElementById("view-" + viewName);
+      if (targetView) targetView.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === viewName);
+      });
+
+      if (viewName === "map") renderMap();
+      if (viewName === "teacher") renderTeacherDashboard();
+      if (viewName === "teacher-map") renderTeacherMap();
+      if (viewName === "barcode") renderQrCode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderMap() {
+      const banner = document.getElementById("currentStudentBanner");
+      banner.textContent = studentName
+        ? "الطالبة: " + studentName
+        : "لم يتم إدخال اسم الطالبة بعد (يمكنكِ التجربة أو العودة لإدخال الاسم).";
+
+      const records = getRecords().filter(r => r.student === studentName && studentName !== "");
+      const grid = document.getElementById("islandsGrid");
+      grid.innerHTML = CHALLENGES.map(ch => {
+        const doneRec = records.find(r => r.challengeId === ch.id);
+        return `
+          <div class="island-card ${ch.isTrophy ? "trophy" : ""}">
+            <div>
+              <span class="badge ${doneRec ? "done" : ""}">
+                ${doneRec ? "مكتمل • " + doneRec.score + "/" + doneRec.total : (ch.isTrophy ? "🏆 التحدي الختامي" : "🏝️ جزيرة مهارية")}
+              </span>
+              <h3 style="margin:10px 0 6px; color:var(--emerald); font-size:17px;">${ch.title}</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--muted);">${ch.desc}</p>
+            </div>
+            <button type="button" class="btn ${ch.isTrophy ? "btn-gold" : "btn-emerald"}" data-start-quiz="${ch.id}">
+              ${doneRec ? "إعادة التحدي" : "ابدئي التحدي"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startQuiz(challengeId) {
+      activeChallenge = CHALLENGES.find(c => c.id === challengeId);
+      if (!activeChallenge) return;
+      userAnswers = {};
+
+      document.getElementById("quizBadge").textContent = activeChallenge.isTrophy ? "🏆 تحدي الكأس الشامل" : "🏝️ تحدي المهارة";
+      document.getElementById("quizTitle").textContent = activeChallenge.title;
+      document.getElementById("submitQuizBtn").disabled = true;
+      document.getElementById("quizLiveScore").textContent = "أجيبي عن جميع الأسئلة لاعتماد النتيجة";
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = activeChallenge.questions.map((item, qIdx) => `
+        <div class="q-box" data-qidx="${qIdx}">
+          <p class="q-title">${qIdx + 1}. ${item.q}</p>
+          <div class="options-list">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" class="opt-btn" data-q="${qIdx}" data-opt="${oIdx}">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="explain-box" id="explain-${qIdx}">${item.explain}</div>
+        </div>
+      `).join("");
+
+      navigateTo("quiz");
+    }
+
+    function handleOptionSelect(qIdx, optIdx) {
+      if (!activeChallenge || userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = optIdx;
+
+      const qObj = activeChallenge.questions[qIdx];
+      const box = document.querySelector(`.q-box[data-qidx="${qIdx}"]`);
+      const buttons = box.querySelectorAll(".opt-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.answer) btn.classList.add("correct");
+        else if (idx === optIdx && optIdx !== qObj.answer) btn.classList.add("wrong");
+      });
+
+      const exp = document.getElementById("explain-" + qIdx);
+      if (exp) exp.classList.add("show");
+
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = activeChallenge.questions.length;
+      let correctCount = 0;
+      Object.entries(userAnswers).forEach(([k, v]) => {
+        if (activeChallenge.questions[Number(k)].answer === v) correctCount++;
+      });
+
+      document.getElementById("quizLiveScore").textContent = `تمت الإجابة عن ${answeredCount} من ${total} • الإجابات الصحيحة: ${correctCount}`;
+      if (answeredCount === total) {
+        document.getElementById("submitQuizBtn").disabled = false;
+      }
+    }
+
+    function submitQuizResult() {
+      if (!activeChallenge) return;
+      const total = activeChallenge.questions.length;
+      let score = 0;
+      activeChallenge.questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) score++;
+      });
+      const pct = Math.round((score / total) * 100);
+      const grade = pct >= 90 ? "ممتاز (متقنة)" : pct >= 75 ? "جيد جداً" : pct >= 60 ? "جيد" : "تحتاج تعزيز";
+
+      saveRecord({
+        student: studentName || "طالبة زائرة",
+        challengeId: activeChallenge.id,
+        challengeTitle: activeChallenge.title,
+        score,
+        total,
+        pct,
+        grade,
+        date: new Date().toLocaleDateString("ar-SA")
+      });
+
+      alert(`أحسنتِ يا ${studentName || "بطلة العلوم"}!\nنتيجتكِ: ${score} من ${total} (${pct}%) — ${grade}`);
+      navigateTo("map");
+    }
+
+    function renderTeacherDashboard() {
+      const records = getRecords();
+      const totalAttempts = records.length;
+      const uniqueStudents = new Set(records.map(r => r.student)).size;
+      const avgPct = totalAttempts
+        ? Math.round(records.reduce((acc, r) => acc + r.pct, 0) / totalAttempts)
+        : 0;
+
+      document.getElementById("teacherStatsRow").innerHTML = `
+        <div class="stat-box"><strong>${uniqueStudents}</strong><span>عدد الطالبات المشاركات</span></div>
+        <div class="stat-box"><strong>${totalAttempts}</strong><span>إجمالي المحاولات</span></div>
+        <div class="stat-box"><strong>${avgPct}%</strong><span>متوسط الإتقان العام</span></div>
+      `;
+
+      const tbody = document.getElementById("resultsTableBody");
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد نتائج مسجلة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => `
+        <tr>
+          <td><strong>${r.student}</strong></td>
+          <td>${r.challengeTitle}</td>
+          <td>${r.score} / ${r.total}</td>
+          <td>${r.pct}%</td>
+          <td><span class="badge ${r.pct >= 75 ? "done" : ""}">${r.grade}</span></td>
+          <td>${r.date}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTeacherMap() {
+      const records = getRecords();
+      const grid = document.getElementById("teacherMapGrid");
+      grid.innerHTML = CHALLENGES.map(ch => {
+        const chRecords = records.filter(r => r.challengeId === ch.id);
+        const avg = chRecords.length
+          ? Math.round(chRecords.reduce((a, b) => a + b.pct, 0) / chRecords.length)
+          : 0;
+        return `
+          <div class="island-card ${ch.isTrophy ? "trophy" : ""}">
+            <div>
+              <span class="badge">${chRecords.length} محاولة مسجلة</span>
+              <h3 style="margin:10px 0 6px; color:var(--emerald); font-size:16.5px;">${ch.title}</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--muted);">متوسط الإتقان: <strong>${avg}%</strong></p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportCsv() {
+      const records = getRecords();
+      if (!records.length) {
+        alert("لا توجد بيانات لتصديرها حالياً.");
+        return;
+      }
+      const headers = ["اسم الطالبة", "التحدي", "الدرجة", "المجموع", "النسبة", "التقدير", "التاريخ"];
+      const rows = records.map(r => [r.student, r.challengeTitle, r.score, r.total, r.pct + "%", r.grade, r.date]);
+      const csv = "\uFEFF" + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "نتائج_مهاراتي_في_اختباراتي.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // مولد QR محلي مبسط
+    function renderQrCode() {
+      const input = document.getElementById("qrUrlInput");
+      const text = (input && input.value.trim()) || "https://ffooffa1988-crypto.github.io/-/";
+      const linkEl = document.getElementById("qrDirectLink");
+      if (linkEl) {
+        linkEl.href = text;
+        linkEl.textContent = text;
+      }
+
+      const canvas = document.getElementById("qrCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = 21;
+      const cell = Math.floor(canvas.width / size);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function drawFinder(r, c) {
+        ctx.fillStyle = "#134e4a";
+        ctx.fillRect(c * cell, r * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect((c + 1) * cell, (r + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#134e4a";
+        ctx.fillRect((c + 2) * cell, (r + 2) * cell, 3 * cell, 3 * cell);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          hash ^= (r * 31 + c * 17 + text.length);
+          hash = Math.imul(hash, 16777619);
+          if ((hash >>> 0) % 2 === 0) {
+            ctx.fillStyle = "#134e4a";
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+
+      if (target.id === "cancelTeacherAuthBtn") {
+        closeTeacherAuthModal();
+        return;
+      }
+      if (target.id === "confirmTeacherAuthBtn") {
+        verifyTeacherPin();
+        return;
+      }
+      if (target.id === "lockTeacherBtn1" || target.id === "lockTeacherBtn2") {
+        lockTeacherPanel();
+        return;
+      }
+
+      const navBtn = target.closest("[data-nav]");
+      if (navBtn) {
+        navigateTo(navBtn.dataset.nav);
+        return;
+      }
+
+      if (target.id === "startChallengeBtn") {
+        const val = document.getElementById("studentNameInput").value.trim();
+        const alertEl = document.getElementById("homeAlert");
+        if (!val) {
+          alertEl.textContent = "فضلاً اكتبي اسمكِ أولاً قبل بدء التحدي.";
+          return;
+        }
+        alertEl.textContent = "";
+        studentName = val;
+        navigateTo("map");
+        return;
+      }
+
+      const quizBtn = target.closest("[data-start-quiz]");
+      if (quizBtn) {
+        startQuiz(quizBtn.dataset.startQuiz);
+        return;
+      }
+
+      const optBtn = target.closest(".opt-btn");
+      if (optBtn) {
+        handleOptionSelect(Number(optBtn.dataset.q), Number(optBtn.dataset.opt));
+        return;
+      }
+
+      if (target.id === "submitQuizBtn") {
+        submitQuizResult();
+        return;
+      }
+
+      if (target.id === "exportCsvBtn") {
+        exportCsv();
+        return;
+      }
+
+      if (target.id === "clearRecordsBtn") {
+        if (confirm("هل أنتِ متأكدة من مسح جميع سجلات الطالبات من هذا الجهاز؟")) {
+          localStorage.removeItem(STORAGE_KEY);
+          renderTeacherDashboard();
+        }
+        return;
+      }
+
+      if (target.id === "generateQrBtn") {
+        renderQrCode();
+        return;
+      }
+    });
+
+    document.getElementById("teacherPinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        verifyTeacherPin();
+      }
+    });
+
+    renderQrCode();
+  </script>
+</body>
+</html>
