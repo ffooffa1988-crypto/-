@@ -1112,9 +1112,9 @@
         <div style="font-size:2rem; margin-bottom:8px;">🔒</div>
         <h3 style="margin-bottom:6px;">لوحة المعلمة مقفلة</h3>
         <p style="font-size:0.88rem; color:var(--ink-muted); font-weight:700; margin-bottom:14px;">
-          أدخل رمز المرور لفتح لوحة المعلمة وتعديل البيانات (الرمز الافتراضي: 1448 ويمكن تغييره بعد الفتح)
+          أدخل رمز المرور لفتح لوحة المعلمة
         </p>
-        <input type="password" id="teacherPinInput" class="name-input-box" style="max-width:320px; text-align:center; border-color:#cbd9d6;" placeholder="أدخل رمز المرور..." />
+        <input type="password" inputmode="numeric" autocomplete="off" id="teacherPinInput" class="name-input-box" style="max-width:320px; text-align:center; border-color:#cbd9d6;" placeholder="أدخل رمز المرور..." onkeydown="if(event.key==='Enter') unlockTeacherBoard()" />
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
           <button class="gold-cta-btn" onclick="unlockTeacherBoard()">🔓 فتح لوحة المعلمة</button>
         </div>
@@ -1123,6 +1123,11 @@
       <div id="teacherUnlockedContent" style="display:none;">
         <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
           <button class="nav-pill" onclick="lockTeacherBoard()">🔒 قفل لوحة المعلمة الآن</button>
+        </div>
+        <div class="panel-card" style="margin-bottom:20px; border:2px solid var(--mustard); background:#fffbef;">
+          <h3 style="margin-bottom:6px;">📊 متابعة جميع الطلاب من كل الأجهزة</h3>
+          <div id="sheetStatusText" style="font-size:0.88rem; font-weight:700; color:var(--ink-muted); margin-bottom:10px;"></div>
+          <a id="sheetOpenLink" class="gold-cta-btn" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:none;">📊 فتح جدول متابعة الطلاب</a>
         </div>
         <div class="two-col-grid">
           <div class="panel-card">
@@ -1264,7 +1269,7 @@
           </div>
 
           <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;">
-            <button class="action-btn done-btn" style="padding:10px 18px;" onclick="window.print()">🖨️ طباعة / حفظ الشهادة (PDF)</button>
+            <button class="action-btn done-btn" style="padding:10px 18px;" onclick="printCertificate()">🖨️ طباعة / حفظ الشهادة (PDF)</button>
             <button class="nav-pill" style="padding:10px 16px;" onclick="downloadCertHtml()">⬇️ تحميل شهادة الشكر</button>
           </div>
         </div>
@@ -1284,11 +1289,7 @@
           امسح الرمز للوصول السريع إلى الصفحة أو انسخ الرابط المباشر
         </div>
         <div style="display:flex; justify-content:center; margin-bottom:14px;">
-          <svg width="168" height="168" viewBox="0 0 21 21" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" style="background:#fff; padding:10px; border:2px solid var(--pine-dark); border-radius:14px;">
-            <rect width="21" height="21" fill="#ffffff"/>
-            <path fill="#154d47" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z M13,1h7v7h-7z M14,2v5h5v-5z M15,3h3v3h-3z M1,13h7v7h-7z M2,14v5h5v-5z M3,15h3v3h-3z"/>
-            <path fill="#154d47" d="M10,2h1v2h-1z M10,6h2v1h-2z M9,9h3v2h-3z M13,10h2v1h-2z M16,10h3v2h-3z M10,13h2v2h-2z M14,14h2v2h-2z M17,15h3v2h-3z M10,17h3v2h-3z M15,18h4v2h-4z"/>
-          </svg>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&color=154d47&data=https%3A%2F%2Fffooffa1988-crypto.github.io%2F-%2F" width="190" height="190" alt="باركود رابط المنصة" style="background:#fff; padding:8px; border:2px solid var(--pine-dark); border-radius:14px;" />
         </div>
         <div id="currentPageUrlText" style="font-size:0.82rem; font-weight:700; color:var(--pine-dark); background:var(--pine-soft); padding:8px 12px; border-radius:10px; margin-bottom:12px; word-break:break-all;"></div>
         <button class="gold-cta-btn" onclick="copyPageLink()">نسخ رابط الصفحة</button>
@@ -1590,7 +1591,7 @@
     teacherName: "هيفاء القحطاني",
     principalName: "مشاعل التبيان",
     schoolName: "مدرسة أم هاني",
-    teacherPin: "1448",
+    teacherPin: "4407",
     teacherUnlocked: false,
     studentName: "",
     roster: [],
@@ -1600,11 +1601,87 @@
     doneLessons: {},
     scores: {},
     reviewDone: false,
-    reviewScore: null
+    reviewScore: null,
+    progressByName: {},
+    deviceId: ""
   };
+
+  // ===== رابط جدول Google لاستقبال بيانات الطلاب =====
+  // الصقي هنا رابط تطبيق الويب (Apps Script) بعد نشره، بين علامتي التنصيص.
+  // اتركيه فارغاً "" لإيقاف الإرسال.
+  const SHEET_ENDPOINT = "";
+  // رابط جدول Google نفسه (يظهر زر "فتح جدول متابعة الطلاب" في لوحة المعلمة)
+  const SHEET_VIEW_URL = "";
 
   let state = loadState();
   state.teacherUnlocked = false;
+  // الرمز القديم 1448 كان محفوظاً في أجهزة الزوار — يُستبدل تلقائياً بالرمز الجديد
+  if (String(state.teacherPin || "").trim() === "1448" || !String(state.teacherPin || "").trim()) {
+    state.teacherPin = DEFAULT_STATE.teacherPin;
+  }
+  if (!state.progressByName || typeof state.progressByName !== "object") state.progressByName = {};
+  if (!state.deviceId) state.deviceId = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  saveState();
+
+  // ===== إرسال نشاط الطالب إلى جدول Google =====
+  function lessonStageInfo() {
+    // آخر مرحلة وصلها الطالب (أعلى درس مكتمل حسب ترتيب الخارطة)
+    let lastIdx = -1;
+    ALL_LESSONS.forEach((ls, i) => { if (state.doneLessons[ls.id]) lastIdx = i; });
+    if (lastIdx < 0) return "لم يبدأ";
+    const ls = ALL_LESSONS[lastIdx];
+    return "المرحلة " + (lastIdx + 1) + " من " + ALL_LESSONS.length + " — " + ls.chapterTitle.split(":")[0] + " — " + ls.title;
+  }
+
+  function reportActivity(action, details) {
+    if (!SHEET_ENDPOINT) return;
+    const name = (state.studentName || "").trim();
+    if (!name) return;
+    const payload = {
+      time: new Date().toISOString(),
+      deviceId: state.deviceId,
+      name: name,
+      action: action,
+      details: details || "",
+      lessonsDone: completedCount(),
+      totalLessons: ALL_LESSONS.length,
+      stage: lessonStageInfo(),
+      average: completedCount() ? averageGrade() : "",
+      reviewScore: state.reviewDone ? state.reviewScore : "",
+      allComplete: allComplete()
+    };
+    try {
+      fetch(SHEET_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  // ===== حفظ تقدّم كل طالب على حدة (عند استخدام أكثر من طالب لنفس الجهاز) =====
+  function stashProgressFor(name) {
+    const n = String(name || "").trim();
+    if (!n) return;
+    state.progressByName[n] = {
+      doneLessons: { ...state.doneLessons },
+      scores: { ...state.scores },
+      reviewDone: state.reviewDone,
+      reviewScore: state.reviewScore
+    };
+  }
+
+  function loadProgressFor(name) {
+    const p = state.progressByName[String(name || "").trim()];
+    state.doneLessons = p ? { ...p.doneLessons } : {};
+    state.scores = p ? { ...p.scores } : {};
+    state.reviewDone = p ? Boolean(p.reviewDone) : false;
+    state.reviewScore = p ? p.reviewScore : null;
+    selectedChoices = {};
+    gradedDrawers = {};
+  }
   let activeChapterId = CURRICULUM_CHAPTERS[0].id;
   let openLessonDrawerId = CURRICULUM_CHAPTERS[0].lessons[0].id;
   let selectedChoices = {};
@@ -1865,13 +1942,20 @@
       return;
     }
     const prev = (state.studentName || "").trim();
-    if (prev && prev !== val) {
-      recordStudentSession(prev, "خروج");
+    if (prev !== val) {
+      if (prev) {
+        recordStudentSession(prev, "خروج");
+        stashProgressFor(prev);
+      }
+      // كل طالب يبدأ بتقدّمه الخاص ولا يرث درجات طالب آخر على نفس الجهاز
+      loadProgressFor(val);
     }
     state.studentName = val;
     state.hiddenRosterStudents = (state.hiddenRosterStudents || []).filter(n => n.trim() !== val);
     recordStudentSession(val, "دخول");
     saveState();
+    reportActivity("دخول", "");
+    renderAll();
     openTab("map");
     showToast("أهلاً بك يا " + val + " في خارطة التحديات");
   }
@@ -1898,6 +1982,12 @@
   function submitLessonAnswers(lessonId) {
     const ls = ALL_LESSONS.find(l => l.id === lessonId);
     if (!ls) return;
+    if (!(state.studentName || "").trim()) {
+      showToast("اكتب اسمك في الصفحة الرئيسية أولاً ثم ابدأ الحل");
+      openTab("home");
+      document.getElementById("studentNameInput").focus();
+      return;
+    }
 
     let correct = 0;
     for (let i = 0; i < ls.qs.length; i++) {
@@ -1913,7 +2003,10 @@
     state.doneLessons[lessonId] = true;
     state.scores[lessonId] = score;
     gradedDrawers[lessonId] = true;
+    stashProgressFor(state.studentName);
     saveState();
+    reportActivity("حل درس", ls.chapterTitle.split(":")[0] + " — " + ls.title + " — الدرجة " + score + " من 100");
+    if (allComplete()) reportActivity("أتم جميع الدروس", "المعدل " + averageGrade() + " من 100");
     renderAll();
     showToast("أتممتَ " + ls.title + " بدرجة " + toAr(score) + " من ١٠٠");
   }
@@ -2065,7 +2158,13 @@
     document.getElementById("cfgTeacher").value = state.teacherName;
     document.getElementById("cfgPrincipal").value = state.principalName;
     document.getElementById("cfgSchool").value = state.schoolName;
-    document.getElementById("cfgTeacherPin").value = state.teacherPin || "1448";
+    document.getElementById("cfgTeacherPin").value = state.teacherPin || DEFAULT_STATE.teacherPin;
+    document.getElementById("sheetStatusText").textContent = SHEET_ENDPOINT
+      ? "يتم إرسال اسم كل طالب يدخل، وكل درس يحله ودرجته، والمرحلة التي وصلها، وحل المراجعة، وطباعة أو تحميل الشهادة إلى جدول Google تلقائياً."
+      : "الإرسال غير مفعّل بعد: يلزم ربط الصفحة بجدول Google (انظر ملف التعليمات).";
+    const sheetLink = document.getElementById("sheetOpenLink");
+    if (SHEET_VIEW_URL) { sheetLink.href = SHEET_VIEW_URL; sheetLink.style.display = "inline-flex"; }
+    else { sheetLink.style.display = "none"; }
     document.getElementById("teacherStudentReport").innerHTML = `
       <div>اسم الطالب: <strong>${esc(state.studentName || "لم يُكتب بعد")}</strong></div>
       <div>${esc(currentStageText())}</div>
@@ -2098,7 +2197,7 @@
 
   function unlockTeacherBoard() {
     const pinVal = (document.getElementById("teacherPinInput").value || "").trim();
-    const expectedPin = String(state.teacherPin || "1448").trim();
+    const expectedPin = String(state.teacherPin || DEFAULT_STATE.teacherPin).trim();
     if (pinVal === expectedPin) {
       state.teacherUnlocked = true;
       document.getElementById("teacherPinInput").value = "";
@@ -2182,7 +2281,9 @@
     const cleanName = String(studentName || "").trim();
     if (!cleanName) return;
     if ((state.studentName || "").trim() === cleanName) {
+      stashProgressFor(cleanName);
       state.studentName = "";
+      loadProgressFor("");
     }
     recordStudentSession(cleanName, "خروج");
     saveState();
@@ -2192,10 +2293,12 @@
 
   function signOutCurrentStudent() {
     const current = (state.studentName || "").trim();
-    state.studentName = "";
     if (current) {
+      stashProgressFor(current);
       recordStudentSession(current, "خروج");
     }
+    state.studentName = "";
+    loadProgressFor("");
     saveState();
     renderAll();
     showToast(current ? "تم إخراج الطالب " + current : "تم إنهاء جلسة الطالب الحالية");
@@ -2269,7 +2372,7 @@
 
     document.getElementById("modalQuestionsWrap").innerHTML = REVIEW_QUESTIONS.map((item, idx) => `
       <div class="q-card">
-        <span class="q-num-pill">سؤال ${toAr(idx + 1)} من ٦</span>
+        <span class="q-num-pill">سؤال ${toAr(idx + 1)} من ${toAr(REVIEW_QUESTIONS.length)}</span>
         <span class="q-diff-pill">${esc(item.diff)}</span>
         <div style="font-weight:800; font-size:0.95rem; margin:6px 0 8px;">${esc(item.q)}</div>
         ${item.opts.map((op, oIdx) => `
@@ -2301,7 +2404,9 @@
     const sc = Math.round((ok / REVIEW_QUESTIONS.length) * 100);
     state.reviewDone = true;
     state.reviewScore = sc;
+    stashProgressFor(state.studentName);
     saveState();
+    reportActivity("حل المراجعة", "درجة المراجعة " + sc + " من 100");
     renderAll();
 
     document.getElementById("modalSubmitWrap").innerHTML = "";
@@ -2312,7 +2417,13 @@
     `;
   }
 
+  function printCertificate() {
+    reportActivity("طباعة شهادة الشكر", "المعدل " + averageGrade() + " من 100");
+    setTimeout(() => window.print(), 150);
+  }
+
   function downloadCertHtml() {
+    reportActivity("تحميل شهادة الشكر", "المعدل " + averageGrade() + " من 100");
     const avg = averageGrade();
     const sName = state.studentName || "الطالب";
     const htmlDoc = `<!DOCTYPE html>
