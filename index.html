@@ -1661,6 +1661,25 @@
     } catch (e) {}
   }
 
+  // ===== جلب أسماء جميع الطلاب ومراحلهم من الجدول للوحة الطلاب =====
+  let remoteStudents = [];
+  let remoteLoading = false;
+  function loadRemoteStudents() {
+    if (!SHEET_ENDPOINT || remoteLoading) return;
+    remoteLoading = true;
+    fetch(SHEET_ENDPOINT + "?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        if (data && Array.isArray(data.students)) {
+          remoteStudents = data.students;
+          renderStudentsStaircaseBoard();
+          renderTeacherStudentsControl();
+        }
+      })
+      .catch(() => {})
+      .finally(() => { remoteLoading = false; });
+  }
+
   // ===== حفظ تقدّم كل طالب على حدة (عند استخدام أكثر من طالب لنفس الجهاز) =====
   function stashProgressFor(name) {
     const n = String(name || "").trim();
@@ -1744,9 +1763,10 @@
     if (targetView) targetView.classList.add("active");
     const pill = document.getElementById("nav_" + tabName);
     if (pill && !pill.classList.contains("gold-pill")) pill.classList.add("active");
-    if (tabName === "students") {
+    if (tabName === "students" || tabName === "teacher") {
       renderStudentsStaircaseBoard();
-    renderTeacherStudentsControl();
+      renderTeacherStudentsControl();
+      loadRemoteStudents();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1765,8 +1785,18 @@
     const hiddenSet = new Set((state.hiddenRosterStudents || []).map(n => n.trim()));
 
     const blockedSet = new Set((state.blockedStudents || []).map(n => n.trim()));
+    // أسماء جميع الطلاب من جدول Google (يراها الجميع للتنافس)
+    const remoteList = (Array.isArray(remoteStudents) ? remoteStudents : [])
+      .filter(item => item && item.name && !hiddenSet.has(String(item.name).trim()) && !blockedSet.has(String(item.name).trim()))
+      .map(item => ({
+        name: String(item.name).trim(),
+        stage: Math.max(0, Math.min(ALL_LESSONS.length, Number(item.stage) || 0)),
+        score: Math.max(0, Math.min(100, Math.round(Number(item.score) || 0))),
+        isCurrent: false,
+        fromRoster: false
+      }));
     // Teacher-added / custom roster entries (starts empty by default so no unwanted names appear)
-    const baseList = (Array.isArray(state.roster) ? state.roster : [])
+    const rosterList = (Array.isArray(state.roster) ? state.roster : [])
       .filter(item => item && item.name && !hiddenSet.has(item.name.trim()) && !blockedSet.has(item.name.trim()))
       .map(item => {
         const sc = typeof item.score === "number" ? item.score : 0;
@@ -1781,6 +1811,14 @@
           fromRoster: true
         };
       });
+
+    // دمج الأسماء المكررة (نفس الاسم يظهر مرة واحدة بأعلى مرحلة)
+    const baseList = [];
+    [...remoteList, ...rosterList].forEach(s => {
+      const i = baseList.findIndex(b => b.name === s.name);
+      if (i < 0) baseList.push(s);
+      else if (s.stage > baseList[i].stage || (s.stage === baseList[i].stage && s.score > baseList[i].score)) baseList[i] = s;
+    });
 
     if (activeName && !hiddenSet.has(activeName) && !blockedSet.has(activeName)) {
       const existingIdx = baseList.findIndex(s => s.name.trim() === activeName);
@@ -2469,6 +2507,12 @@
   }
 
   renderAll();
+  loadRemoteStudents();
+  // تحديث لوحة الطلاب كل دقيقة أثناء فتحها
+  setInterval(() => {
+    const v = document.getElementById("view_students");
+    if (v && v.classList.contains("active")) loadRemoteStudents();
+  }, 60000);
 </script>
 </body>
 </html>
